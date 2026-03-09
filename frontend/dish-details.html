@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dish Details - FoodHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🍟Eatup</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="orders.html" id="ordersLink" style="display:none;">My Orders</a>
+                <a href="cart.html" class="cart-link">
+                    🛒 Cart <span id="cartCount" class="cart-count">0</span>
+                </a>
+                <a href="login.html" id="loginLink">Login</a>
+                <a href="#" id="logoutLink" style="display:none;">Logout</a>
+                <span id="userName" class="user-name"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dish Details Section -->
+    <section class="dish-details-section">
+        <div class="container">
+            <button onclick="history.back()" class="back-btn">← Back to Menu</button>
+            
+            <div id="dishDetails" class="dish-details-container">
+                <!-- Dish details will load here -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let currentUser = null;
+
+        // Get dish ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const dishId = urlParams.get('id');
+        const restaurantId = urlParams.get('restaurantId');
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            updateCartCount();
+            if (dishId) {
+                loadDishDetails();
+            } else {
+                alert('Dish not found!');
+                window.location.href = 'index.html';
+            }
+        });
+
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            
+            if (token && user) {
+                currentUser = JSON.parse(user);
+                
+                const loginLink = document.getElementById('loginLink');
+                const logoutLink = document.getElementById('logoutLink');
+                const ordersLink = document.getElementById('ordersLink');
+                const userName = document.getElementById('userName');
+                
+                if (loginLink) loginLink.style.display = 'none';
+                if (logoutLink) logoutLink.style.display = 'block';
+                if (ordersLink) ordersLink.style.display = 'block';
+                if (userName) userName.textContent = currentUser.name;
+            }
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountElements = document.querySelectorAll('#cartCount');
+            cartCountElements.forEach(elem => {
+                elem.textContent = totalItems;
+            });
+        }
+
+        async function loadDishDetails() {
+            try {
+                const response = await fetch(`${API_URL}/restaurants/${restaurantId}/menu`);
+                const menuItems = await response.json();
+                
+                const dish = menuItems.find(item => item._id === dishId);
+                
+                if (!dish) {
+                    alert('Dish not found!');
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                displayDishDetails(dish);
+            } catch (error) {
+                console.error('Error loading dish:', error);
+                alert('Error loading dish details');
+            }
+        }
+
+        function displayDishDetails(dish) {
+            const categoryClass = dish.category.toLowerCase().replace(' ', '-');
+            
+            const detailsHTML = `
+                <div class="dish-details-grid">
+                    <div class="dish-image-container">
+                        <img src="${dish.image}" alt="${dish.name}" class="dish-large-image">
+                        <span class="category-badge-large ${categoryClass}">${dish.category}</span>
+                    </div>
+                    
+                    <div class="dish-info-container">
+                        <h1 class="dish-title">${dish.name}</h1>
+                        <p class="dish-description">${dish.description}</p>
+                        
+                        <div class="dish-price-section">
+                            <span class="dish-price-large">₹${dish.price}</span>
+                        </div>
+                        
+                        <div class="dish-meta">
+                            <p><strong>Category:</strong> ${dish.category}</p>
+                            <p><strong>Availability:</strong> ${dish.isAvailable ? '✅ Available' : '❌ Out of Stock'}</p>
+                        </div>
+                        
+                        ${dish.isAvailable ? `
+                            <button class="btn-add-cart-large" onclick='addToCart(${JSON.stringify(dish)})'>
+                                🛒 Add to Cart
+                            </button>
+                        ` : `
+                            <button class="btn-disabled" disabled>
+                                Out of Stock
+                            </button>
+                        `}
+                        
+                        <button onclick="history.back()" class="btn-secondary-large">
+                            ← Continue Shopping
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('dishDetails').innerHTML = detailsHTML;
+        }
+
+        function addToCart(item) {
+            if (!currentUser) {
+                alert('Please login to add items to cart');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const existingItem = cart.find(cartItem => cartItem._id === item._id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            alert(`${item.name} added to cart! 🎉`);
+        }
+    </script>
+</body>
+</html>

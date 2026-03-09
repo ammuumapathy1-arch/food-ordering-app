@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eatup - Order Food Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🍟 Eatup</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="orders.html" id="ordersLink" style="display:none;">My Orders</a>
+                <a href="cart.html" class="cart-link">
+                    🛒 Cart <span id="cartCount" class="cart-count">0</span>
+                </a>
+                <a href="login.html" id="loginLink">Login</a>
+                <a href="#" id="logoutLink" style="display:none;">Logout</a>
+                <span id="userName" class="user-name"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Order food from your favorite restaurants</h2>
+            <p>Fast delivery to your doorstep</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for restaurants or cuisines...">
+                <button onclick="searchRestaurants()">🔍 Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurants Section -->
+    <section class="restaurants">
+        <div class="container">
+            <h2>Popular Restaurants</h2>
+            <div id="restaurantList" class="restaurant-grid">
+                <!-- Restaurants will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

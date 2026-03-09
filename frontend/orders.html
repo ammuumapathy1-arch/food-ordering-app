@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - 🍟Eatup</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🍟Eatup</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="orders.html" id="ordersLink">My Orders</a>
+                <a href="cart.html" class="cart-link">
+                    🛒 Cart <span id="cartCount" class="cart-count">0</span>
+                </a>
+                <a href="login.html" id="loginLink" style="display:none;">Login</a>
+                <a href="#" id="logoutLink">Logout</a>
+                <span id="userName" class="user-name"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Orders Section -->
+    <section class="orders-section">
+        <div class="container">
+            <h2>My Orders</h2>
+            <div id="ordersList" class="orders-list">
+                <!-- Orders will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

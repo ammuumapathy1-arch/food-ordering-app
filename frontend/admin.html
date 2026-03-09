@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - FoodHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🍿Eatup Admin</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#" id="logoutLink">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Panel -->
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showTab('restaurants')">Restaurants</button>
+                <button class="tab-btn" onclick="showTab('menu')">Menu Items</button>
+                <button class="tab-btn" onclick="showTab('orders')">Orders</button>
+            </div>
+
+            <!-- Restaurants Tab -->
+            <div id="restaurants" class="tab-content active">
+                <h2>Manage Restaurants</h2>
+                <button class="btn-primary" onclick="showAddRestaurantForm()">+ Add Restaurant</button>
+                
+                <div id="addRestaurantForm" class="admin-form" style="display:none;">
+                    <h3>Add New Restaurant</h3>
+                    <form id="restaurantForm">
+                        <input type="text" id="restName" placeholder="Restaurant Name" required>
+                        <textarea id="restDesc" placeholder="Description" required></textarea>
+                        <input type="text" id="restImage" placeholder="Image URL" required>
+                        <input type="text" id="restCuisine" placeholder="Cuisine Type" required>
+                        <input type="number" id="restRating" placeholder="Rating (1-5)" step="0.1" min="1" max="5">
+                        <input type="text" id="restDeliveryTime" placeholder="Delivery Time (e.g., 30-40 mins)">
+                        <button type="submit" class="btn-primary">Add Restaurant</button>
+                        <button type="button" class="btn-secondary" onclick="hideAddRestaurantForm()">Cancel</button>
+                    </form>
+                </div>
+
+                <div id="restaurantsList" class="admin-list">
+                    <!-- Restaurants will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Menu Items Tab -->
+            <div id="menu" class="tab-content">
+                <h2>Manage Menu Items</h2>
+                <button class="btn-primary" onclick="showAddMenuForm()">+ Add Menu Item</button>
+                
+                <div id="addMenuForm" class="admin-form" style="display:none;">
+                    <h3>Add New Menu Item</h3>
+                    <form id="menuItemForm">
+                        <select id="menuRestaurant" required>
+                            <option value="">Select Restaurant</option>
+                        </select>
+                        <input type="text" id="menuName" placeholder="Item Name" required>
+                        <textarea id="menuDesc" placeholder="Description" required></textarea>
+                        <input type="number" id="menuPrice" placeholder="Price" required>
+                        <input type="text" id="menuImage" placeholder="Image URL" required>
+                        <select id="menuCategory" required>
+                            <option value="Veg">Veg</option>
+                            <option value="Non-Veg">Non-Veg</option>
+                            <option value="Beverage">Beverage</option>
+                            <option value="Dessert">Dessert</option>
+                        </select>
+                        <button type="submit" class="btn-primary">Add Menu Item</button>
+                        <button type="button" class="btn-secondary" onclick="hideAddMenuForm()">Cancel</button>
+                    </form>
+                </div>
+
+                <div id="menuItemsList" class="admin-list">
+                    <!-- Menu items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders" class="tab-content">
+                <h2>Manage Orders</h2>
+                <div id="adminOrdersList" class="admin-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
